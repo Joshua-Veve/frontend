@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic City University - Digital Library</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">🏛️ Academic City Library</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link" onclick="showHome()">Home</a></li>
+                <li><a href="#" class="nav-link" onclick="showBooks()">Books</a></li>
+                <li id="myBooksNav" style="display: none;">
+                    <a href="#" class="nav-link" onclick="showMyBooks()">My Books</a>
+                </li>
+                <li id="adminNav" style="display: none;">
+                    <a href="#" class="nav-link" onclick="showAdmin()">Admin Panel</a>
+                </li>
+                <li id="authNav">
+                    <a href="#" class="nav-link" onclick="showLogin()">Login</a>
+                </li>
+                <li id="logoutNav" style="display: none;">
+                    <a href="#" class="nav-link" onclick="logout()">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="homeSection" class="section active">
+            <div class="hero">
+                <h1>Welcome to Academic City University Digital Library</h1>
+                <p>Search, borrow, and manage your books online</p>
+                <button class="btn btn-primary" onclick="showBooks()">Browse Library</button>
+            </div>
+        </section>
+
+        <!-- Login & Register Section -->
+        <section id="authSection" class="section">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h2 id="authTitle">Login</h2>
+                    
+                    <!-- Login Form -->
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginEmail">Email:</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password:</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                        <p class="toggle-auth">Don't have an account? <a href="#" onclick="toggleAuthForm()">Register here</a></p>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="registerForm" onsubmit="handleRegister(event)" style="display: none;">
+                        <div class="form-group">
+                            <label for="registerName">Full Name:</label>
+                            <input type="text" id="registerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email:</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password:</label>
+                            <input type="password" id="registerPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                        <p class="toggle-auth">Already have an account? <a href="#" onclick="toggleAuthForm()">Login here</a></p>
+                    </form>
+
+                    <!-- Demo Login -->
+                    <div class="demo-info">
+                        <h3>Demo Credentials</h3>
+                        <p><strong>Admin:</strong> admin@acu.edu | password123</p>
+                        <p><strong>Student:</strong> kwame.mensah@acu.edu | password123</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Books Section -->
+        <section id="booksSection" class="section">
+            <div class="books-container">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search by title or author..." onkeyup="searchBooks()">
+                    <select id="categoryFilter" onchange="filterBooks()">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="books-grid" id="booksGrid">
+                    <!-- Books will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- My Books Section -->
+        <section id="myBooksSection" class="section">
+            <div class="my-books-container">
+                <h2>My Borrowed Books</h2>
+                <div class="borrowed-books" id="borrowedBooks">
+                    <!-- Borrowed books will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="adminSection" class="section">
+            <div class="admin-container">
+                <div class="admin-panel">
+                    <h2>Admin Panel</h2>
+                    
+                    <!-- Add Book Form -->
+                    <div class="admin-section">
+                        <h3>Add New Book</h3>
+                        <form id="addBookForm" onsubmit="handleAddBook(event)">
+                            <div class="form-group">
+                                <label for="bookTitle">Title:</label>
+                                <input type="text" id="bookTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookAuthor">Author:</label>
+                                <input type="text" id="bookAuthor" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookISBN">ISBN:</label>
+                                <input type="text" id="bookISBN" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookCategory">Category:</label>
+                                <input type="text" id="bookCategory">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Book</button>
+                        </form>
+                    </div>
+
+                    <!-- Books Management -->
+                    <div class="admin-section">
+                        <h3>Manage Books</h3>
+                        <div id="adminBooksList" class="admin-books-list">
+                            <!-- Books will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Academic City University Digital Library | CS3139 Web Technologies</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
